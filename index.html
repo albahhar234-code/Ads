@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز الأدوات والمحتوى المفيد</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+        }
+        
+        .ad-space {
+            background: #f0f0f0;
+            border: 2px dashed #999;
+            padding: 60px 20px;
+            text-align: center;
+            margin: 20px;
+            border-radius: 10px;
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section h2::before {
+            content: '🎯';
+            font-size: 30px;
+        }
+        
+        /* أدوات تفاعلية */
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tool-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tool-card h3 {
+            margin-bottom: 15px;
+        }
+        
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #764ba2;
+        }
+        
+        .result {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+        }
+        
+        /* مدونة */
+        .blog-post {
+            border-right: 4px solid #667eea;
+            padding: 20px;
+            margin: 15px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .blog-post:hover {
+            transform: translateX(-5px);
+        }
+        
+        .blog-post h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .blog-post .date {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        /* خدمات */
+        .service-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            margin: 15px 0;
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .service-icon {
+            font-size: 50px;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .service-info h3 {
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        
+        .service-price {
+            color: #28a745;
+            font-weight: bold;
+            font-size: 20px;
+            margin-top: 10px;
+        }
+        
+        /* دورات */
+        .course-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+        
+        .course-card h3 {
+            margin-bottom: 10px;
+        }
+        
+        .course-features {
+            list-style: none;
+            margin: 15px 0;
+        }
+        
+        .course-features li {
+            padding: 8px 0;
+            padding-right: 25px;
+            position: relative;
+        }
+        
+        .course-features li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            font-weight: bold;
+        }
+        
+        .enroll-btn {
+            background: white;
+            color: #f5576c;
+            margin-top: 15px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+        
+        .side-ad {
+            position: fixed;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #f0f0f0;
+            border: 2px dashed #999;
+            padding: 100px 20px;
+            border-radius: 10px;
+            writing-mode: vertical-rl;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .side-ad {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>🚀 مركز الأدوات والمحتوى المفيد</h1>
+        <p>أدوات مجانية، محتوى قيم، وخدمات احترافية - كل ما تحتاجه في مكان واحد</p>
+    </div>
+    
+    <!-- مساحة إعلانية علوية -->
+    <div class="ad-space">
+        مساحة إعلانية علوية 728x90<br>
+        (Google AdSense أو إعلانات أخرى)
+    </div>
+    
+    <!-- إعلان جانبي -->
+    <div class="side-ad">
+        مساحة إعلانية جانبية
+    </div>
+    
+    <div class="container">
+        <!-- قسم الأدوات التفاعلية -->
+        <div class="section">
+            <h2>أدوات مجانية مفيدة</h2>
+            <div class="tool-grid">
+                <!-- حاسبة الراتب -->
+                <div class="tool-card">
+                    <h3>💰 حاسبة الراتب الصافي</h3>
+                    <input type="number" id="salary" placeholder="الراتب الإجمالي">
+                    <select id="country">
+                        <option value="15">البحرين (15% خصم تقريبي)</option>
+                        <option value="10">السعودية (10% خصم تقريبي)</option>
+                        <option value="12">الإمارات (12% خصم تقريبي)</option>
+                    </select>
+                    <button onclick="calculateSalary()">احسب</button>
+                    <div id="salaryResult" class="result" style="display:none;"></div>
+                </div>
+                
+                <!-- مولد كلمات مرور -->
+                <div class="tool-card">
+                    <h3>🔐 مولد كلمات مرور قوية</h3>
+                    <input type="number" id="passLength" value="16" min="8" max="32" placeholder="الطول">
+                    <button onclick="generatePassword()">توليد كلمة مرور</button>
+                    <div id="passwordResult" class="result" style="display:none;"></div>
+                </div>
+                
+                <!-- محول العملات -->
+                <div class="tool-card">
+                    <h3>💱 محول العملات</h3>
+                    <input type="number" id="amount" placeholder="المبلغ">
+                    <select id="fromCurrency">
+                        <option value="1">دولار أمريكي (USD)</option>
+                        <option value="3.75">ريال سعودي (SAR)</option>
+                        <option value="0.376">دينار بحريني (BHD)</option>
+                        <option value="3.67">درهم إماراتي (AED)</option>
+                    </select>
+                    <select id="toCurrency">
+                        <option value="3.75">ريال سعودي (SAR)</option>
+                        <option value="1">دولار أمريكي (USD)</option>
+                        <option value="0.376">دينار بحريني (BHD)</option>
+                        <option value="3.67">درهم إماراتي (AED)</option>
+                    </select>
+                    <button onclick="convertCurrency()">حول</button>
+                    <div id="currencyResult" class="result" style="display:none;"></div>
+                </div>
+                
+                <!-- حاسبة BMI -->
+                <div class="tool-card">
+                    <h3>⚖️ حاسبة كتلة الجسم (BMI)</h3>
+                    <input type="number" id="weight" placeholder="الوزن (كجم)">
+                    <input type="number" id="height" placeholder="الطول (سم)">
+                    <button onclick="calculateBMI()">احسب</button>
+                    <div id="bmiResult" class="result" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- مساحة إعلانية وسطى -->
+        <div class="ad-space">
+            مساحة إعلانية وسطى 336x280<br>
+            (Google AdSense)
+        </div>
+        
+        <!-- قسم المدونة -->
+        <div class="section">
+            <h2>مقالات ونصائح مفيدة</h2>
+            
+            <div class="blog-post">
+                <h3>كيف تزيد إنتاجيتك في العمل؟</h3>
+                <div class="date">📅 20 يناير 2026</div>
+                <p>اكتشف أفضل الطرق لزيادة إنتاجيتك في العمل من خلال تقنيات مجربة وفعالة. تعلم كيف تدير وقتك بشكل أفضل وتحقق أهدافك بكفاءة أعلى...</p>
+            </div>
+            
+            <div class="blog-post">
+                <h3>دليل المبتدئين للاستثمار الذكي</h3>
+                <div class="date">📅 18 يناير 2026</div>
+                <p>هل تريد البدء في الاستثمار ولا تعرف من أين تبدأ؟ هذا الدليل الشامل سيساعدك على فهم أساسيات الاستثمار وكيف تبني محفظة استثمارية ناجحة...</p>
+            </div>
+            
+            <div class="blog-post">
+                <h3>أفضل تطبيقات 2026 للهواتف الذكية</h3>
+                <div class="date">📅 15 يناير 2026</div>
+                <p>مراجعة شاملة لأفضل التطبيقات المفيدة التي يجب أن تكون على هاتفك في 2026. من تطبيقات الإنتاجية إلى الترفيه والتعليم...</p>
+            </div>
+        </div>
+        
+        <!-- مساحة إعلانية -->
+        <div class="ad-space">
+            مساحة إعلانية 300x250<br>
+            (إعلانات نصية أو صور)
+        </div>
+        
+        <!-- قسم الخدمات -->
+        <div class="section">
+            <h2>خدماتنا الاحترافية</h2>
+            
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <div class="service-info">
+                    <h3>تصميم وبرمجة المواقع</h3>
+                    <p>نقوم بتصميم وبرمجة مواقع احترافية متجاوبة مع جميع الأجهزة باستخدام أحدث التقنيات</p>
+                    <div class="service-price">من 500$ - 3000$</div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <div class="service-info">
+                    <h3>تطوير تطبيقات الموبايل</h3>
+                    <p>تطوير تطبيقات iOS و Android بجودة عالية وأداء ممتاز</p>
+                    <div class="service-price">من 1000$ - 5000$</div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <div class="service-info">
+                    <h3>التصميم الجرافيكي</h3>
+                    <p>تصميم هويات بصرية، شعارات، منشورات سوشال ميديا، وكل ما يخص التصميم</p>
+                    <div class="service-price">من 50$ - 500$</div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <div class="service-info">
+                    <h3>التسويق الرقمي</h3>
+                    <p>إدارة حملات إعلانية، تحسين محركات البحث SEO، وإدارة السوشال ميديا</p>
+                    <div class="service-price">من 300$ شهرياً</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- مساحة إعلانية -->
+        <div class="ad-space">
+            مساحة إعلانية مميزة 970x250<br>
+            (Banner كبير)
+        </div>
+        
+        <!-- قسم الدورات -->
+        <div class="section">
+            <h2>دورات تعليمية مدفوعة</h2>
+            
+            <div class="course-card">
+                <h3>🎓 دورة البرمجة الشاملة من الصفر</h3>
+                <p>تعلم البرمجة من الصفر حتى الاحتراف في 3 أشهر</p>
+                <ul class="course-features">
+                    <li>50+ ساعة فيديو تعليمي</li>
+                    <li>مشاريع عملية واقعية</li>
+                    <li>شهادة معتمدة بعد الإنجاز</li>
+                    <li>دعم فني مباشر</li>
+                </ul>
+                <div class="service-price">السعر: 299$</div>
+                <button class="enroll-btn">اشترك الآن</button>
+            </div>
+            
+            <div class="course-card">
+                <h3>💼 دورة التسويق الرقمي الاحترافية</h3>
+                <p>أصبح خبير تسويق رقمي واحصل على عملاء جدد</p>
+                <ul class="course-features">
+                    <li>استراتيجيات تسويقية مجربة</li>
+                    <li>إدارة الحملات الإعلانية</li>
+                    <li>تحليل البيانات والنتائج</li>
+                    <li>أدوات احترافية مجانية</li>
+                </ul>
+                <div class="service-price">السعر: 199$</div>
+                <button class="enroll-btn">اشترك الآن</button>
+            </div>
+        </div>
+        
+        <!-- مساحة إعلانية سفلية -->
+        <div class="ad-space">
+            مساحة إعلانية سفلية 728x90<br>
+            (Google AdSense أو إعلانات Affiliate)
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <h3>📧 اشترك في نشرتنا البريدية</h3>
+        <p>احصل على آخر الأخبار والعروض الحصرية</p>
+        <input type="email" placeholder="بريدك الإلكتروني" style="max-width: 400px; margin: 15px auto;">
+        <button style="max-width: 400px;">اشترك</button>
+        <p style="margin-top: 20px;">© 2026 جميع الحقوق محفوظة</p>
+    </div>
+    
+    <script>
+        // حاسبة الراتب
+        function calculateSalary() {
+            const salary = document.getElementById('salary').value;
+            const deduction = document.getElementById('country').value;
+            
+            if (!salary) {
+                alert('الرجاء إدخال الراتب');
+                return;
+            }
+            
+            const net = salary - (salary * deduction / 100);
+            const result = document.getElementById('salaryResult');
+            result.style.display = 'block';
+            result.innerHTML = `الراتب الصافي: ${net.toFixed(2)} 💵`;
+        }
+        
+        // مولد كلمات المرور
+        function generatePassword() {
+            const length = document.getElementById('passLength').value;
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+            let password = '';
+            
+            for (let i = 0; i < length; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            const result = document.getElementById('passwordResult');
+            result.style.display = 'block';
+            result.innerHTML = `🔐 ${password}`;
+        }
+        
+        // محول العملات
+        function convertCurrency() {
+            const amount = document.getElementById('amount').value;
+            const from = parseFloat(document.getElementById('fromCurrency').value);
+            const to = parseFloat(document.getElementById('toCurrency').value);
+            
+            if (!amount) {
+                alert('الرجاء إدخال المبلغ');
+                return;
+            }
+            
+            const converted = (amount / from) * to;
+            const result = document.getElementById('currencyResult');
+            result.style.display = 'block';
+            result.innerHTML = `النتيجة: ${converted.toFixed(2)} 💱`;
+        }
+        
+        // حاسبة BMI
+        function calculateBMI() {
+            const weight = document.getElementById('weight').value;
+            const height = document.getElementById('height').value / 100;
+            
+            if (!weight || !height) {
+                alert('الرجاء إدخال الوزن والطول');
+                return;
+            }
+            
+            const bmi = (weight / (height * height)).toFixed(1);
+            let status = '';
+            
+            if (bmi < 18.5) status = 'نحيف';
+            else if (bmi < 25) status = 'وزن طبيعي';
+            else if (bmi < 30) status = 'وزن زائد';
+            else status = 'سمنة';
+            
+            const result = document.getElementById('bmiResult');
+            result.style.display = 'block';
+            result.innerHTML = `BMI: ${bmi} - ${status} ⚖️`;
+        }
+    </script>
+</body>
+</html>
